@@ -1,0 +1,12 @@
+# Update 'path' below to the absolute path of your yolo_dataset folder,
+# or leave it as '.' if you run training from inside the yolo_dataset directory.
+# convert_yolo.py will auto-generate this file with the correct absolute path.
+path: .
+train: images/train
+val: images/val
+
+names:
+  0: Impacted
+  1: Caries
+  2: Periapical Lesion
+  3: Deep Caries
