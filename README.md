@@ -99,17 +99,24 @@ The following strategy was applied:
 
 Training ran for the full **300 epochs** on the YOLOv8m model.
 
+### Overall Performance
 | Metric              | Value    |
 |---------------------|----------|
-| **Precision**       | 92.06%   |
-| **Recall**          | 79.87%   |
-| **mAP@50**          | 84.60%   |
-| **mAP@50-95**       | 69.64%   |
-| Val Box Loss        | 0.783    |
-| Val Class Loss      | 0.860    |
-| Val DFL Loss        | 1.144    |
+| **Precision**       | 89.60%   |
+| **Recall**          | 81.40%   |
+| **mAP@50**          | 85.90%   |
+| **mAP@50-95**       | 72.60%   |
 
-> 📈 The model converged steadily, with mAP@50 improving from ~21% at epoch 1 to **84.6%** at epoch 300, demonstrating strong learning on this challenging medical imaging task.
+### Detailed Per-Class Metrics
+| Class              | Precision | Recall | mAP@50 | F1-Score |
+|--------------------|-----------|--------|--------|----------|
+| **Impacted**       | 93.8%     | 95.4%  | 94.6%  | 94.6%    |
+| **Caries**         | 87.3%     | 73.3%  | 82.2%  | 79.7%    |
+| **Periapical Lesion** | 85.4%     | 75.5%  | 77.1%  | 80.2%    |
+| **Deep Caries**    | 91.9%     | 81.3%  | 89.5%  | 86.3%    |
+| **All (Mean)**     | 89.6%     | 81.4%  | 85.9%  | 85.3%    |
+
+> 📈 **Note**: The model performs exceptionally well on "Impacted" teeth (94.6% mAP). "Periapical Lesions" represent the most challenging category (77.1% mAP), which is expected due to their subtler appearance and smaller sample size (49 instances in validation).
 
 ---
 
